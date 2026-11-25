@@ -20,6 +20,8 @@ const formatRupiah = new Intl.NumberFormat("id-ID", {
 const targetProduk = document.querySelector("#produk-dinamis");
 const ringkasanProduk = document.querySelector("#produk-ringkasan");
 const tombolFilter = document.querySelectorAll("[data-filter]");
+const preferensi = window.saudiCoffeePreferences;
+let kategoriTersimpan = "Semua";
 
 function statusStok(stok) {
   if (stok === 0) return { label: "Habis", className: "empty" };
@@ -123,11 +125,20 @@ tombolFilter.forEach((tombol) => {
     const kategori = tombol.dataset.filter;
     aturFilterAktif(tombol);
     renderProduk(kategori);
+    if (preferensi) preferensi.simpan({ kategori });
   });
 });
 
 if (targetProduk && ringkasanProduk) {
-  renderProduk();
+  if (preferensi) {
+    const dataPreferensi = preferensi.baca();
+    if (dataPreferensi.kategori && [...tombolFilter].some((item) => item.dataset.filter === dataPreferensi.kategori)) {
+      kategoriTersimpan = dataPreferensi.kategori;
+    }
+  }
+  const filterAwal = [...tombolFilter].find((item) => item.dataset.filter === kategoriTersimpan);
+  if (filterAwal) aturFilterAktif(filterAwal);
+  renderProduk(kategoriTersimpan);
   console.table(produkUmkm);
 
   const elemenUji = document.createElement("span");
@@ -135,4 +146,16 @@ if (targetProduk && ringkasanProduk) {
   targetProduk.append(elemenUji);
   elemenUji.remove();
   console.log("Latihan remove(): elemen uji berhasil dihapus.");
+}
+
+const tombolHapusPreferensi = document.querySelector("#hapusPreferensi");
+const preferensiStatus = document.querySelector("#preferensiStatus");
+if (tombolHapusPreferensi && preferensi) {
+  tombolHapusPreferensi.addEventListener("click", () => {
+    preferensi.hapus();
+    const semua = [...tombolFilter].find((item) => item.dataset.filter === "Semua");
+    if (semua) aturFilterAktif(semua);
+    renderProduk("Semua");
+    preferensiStatus.textContent = "Preferensi berhasil dihapus.";
+  });
 }

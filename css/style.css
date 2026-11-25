@@ -1049,3 +1049,45 @@ pre#preview {
     flex: 1 1 auto;
   }
 }
+
+
+/* P12 - validasi form dan preferensi lokal */
+.error-message {
+  display: block;
+  min-height: 1.2em;
+  color: #a32626;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.field input[aria-invalid="true"],
+.field select[aria-invalid="true"],
+.field textarea[aria-invalid="true"] {
+  border: 2px solid #a32626;
+  background: #fff5f5;
+}
+
+.consent-field label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-weight: 600;
+}
+
+.consent-field input[type="checkbox"] {
+  width: auto;
+  margin-top: 6px;
+}
+
+#topik-group .error-message {
+  grid-column: 1 / -1;
+}
+
+.preference-actions {
+  margin: 14px 0;
+}
+
+.preference-actions p {
+  color: var(--color-primary);
+  font-weight: 700;
+}

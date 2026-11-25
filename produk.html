@@ -74,9 +74,13 @@
             Flexbox
           </button>
         </div>
-        <p id="layoutStatus" class="layout-status" role="status">
+        <p id="layoutStatus" class="layout-status" role="status" aria-live="polite">
           Mode aktif: Grid dua dimensi
         </p>
+        <div class="preference-actions">
+          <button type="button" id="hapusPreferensi">Hapus preferensi tersimpan</button>
+          <p id="preferensiStatus" role="status" aria-live="polite"></p>
+        </div>
 
         <div class="filter-toolbar" aria-label="Filter kategori produk">
           <button
@@ -214,6 +218,7 @@
         </p>
       </div>
     </footer>
+    <script src="js/preferences.js" defer></script>
     <script src="js/layout.js" defer></script>
     <script src="js/app.js" defer></script>
   </body>

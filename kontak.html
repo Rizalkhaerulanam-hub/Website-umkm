@@ -55,61 +55,61 @@
         sama.
       </p>
 
-      <!-- Pastikan ID form sekarang adalah "form-kontak" sesuai contoh dosen -->
-      <form id="form-kontak" action="#" method="post">
+      <form id="form-kontak" action="#" method="post" novalidate>
         <div class="field">
           <label for="nama">Nama lengkap</label>
-          <input id="nama" name="nama" type="text" required minlength="3" />
+          <input id="nama" name="nama" type="text" required minlength="3" aria-describedby="nama-error" />
+          <small class="error-message" id="nama-error" aria-live="polite"></small>
         </div>
 
         <div class="field">
           <label for="email">Email</label>
-          <input id="email" name="email" type="email" required />
+          <input id="email" name="email" type="email" required aria-describedby="email-error" />
+          <small class="error-message" id="email-error" aria-live="polite"></small>
+        </div>
+
+        <div class="field">
+          <label for="telepon">Nomor telepon</label>
+          <input id="telepon" name="telepon" type="tel" required pattern="(\+?62|0)8[1-9][0-9]{7,11}" placeholder="081234567890" aria-describedby="telepon-error" />
+          <small class="error-message" id="telepon-error" aria-live="polite"></small>
         </div>
 
         <div class="field">
           <label for="paket">Paket yang diminati</label>
-          <select id="paket" name="paket" required>
+          <select id="paket" name="paket" required aria-describedby="paket-error">
             <option value="">Pilih paket</option>
             <option value="Arabian Qahwa">Arabian Qahwa</option>
             <option value="Saudi Dates Coffee">Saudi Dates Coffee</option>
             <option value="Paket Keluarga">Paket Keluarga</option>
           </select>
+          <small class="error-message" id="paket-error" aria-live="polite"></small>
         </div>
 
-        <fieldset>
+        <fieldset id="topik-group" aria-describedby="topik-error">
           <legend>Topik pertanyaan</legend>
-          <label
-            ><input type="radio" name="topik" value="produk" required />
-            Produk</label
-          >
-          <label
-            ><input type="radio" name="topik" value="pesanan" /> Pesanan</label
-          >
-          <label
-            ><input type="radio" name="topik" value="kerja-sama" /> Kerja
-            sama</label
-          >
+          <label><input type="radio" name="topik" value="produk" required /> Produk</label>
+          <label><input type="radio" name="topik" value="pesanan" /> Pesanan</label>
+          <label><input type="radio" name="topik" value="kerja-sama" /> Kerja sama</label>
+          <small class="error-message" id="topik-error" aria-live="polite"></small>
         </fieldset>
 
         <div class="field">
           <label for="pesan">Pesan</label>
-          <textarea
-            id="pesan"
-            name="pesan"
-            rows="4"
-            required
-            minlength="10"
-          ></textarea>
+          <textarea id="pesan" name="pesan" rows="4" required minlength="20" aria-describedby="pesan-error"></textarea>
+          <small class="error-message" id="pesan-error" aria-live="polite"></small>
+        </div>
+
+        <div class="field consent-field">
+          <label for="setuju"><input id="setuju" name="setuju" type="checkbox" required aria-describedby="setuju-error" /> Saya menyetujui bahwa data yang saya kirim digunakan untuk menanggapi pertanyaan ini.</label>
+          <small class="error-message" id="setuju-error" aria-live="polite"></small>
         </div>
 
         <button type="submit">Kirim Pesan</button>
       </form>
 
-      <!-- Bagian Preview menggunakan tag <pre> sesuai instruksi dosen -->
       <section aria-labelledby="preview-title">
         <h2 id="preview-title">Preview</h2>
-        <pre id="preview">Data form akan muncul di sini.</pre>
+        <pre id="preview" aria-live="polite">Data form akan muncul di sini setelah semua field valid.</pre>
       </section>
     </main>
 
