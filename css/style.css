@@ -382,7 +382,6 @@ figcaption {
   font-style: italic;
 }
 
-
 .gallery-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -405,7 +404,6 @@ figcaption {
   border-radius: 12px;
 }
 
-
 audio,
 video {
   display: block;
@@ -425,9 +423,7 @@ video {
   font-size: 0.9rem;
 }
 
-/
-
-@media (max-width: 700px) {
+/ @media (max-width: 700px) {
   .gallery-grid {
     grid-template-columns: 1fr;
   }
@@ -445,7 +441,6 @@ video {
     padding: 12px;
   }
 }
-
 
 form#form-kontak,
 pre#preview {
@@ -533,18 +528,16 @@ form#form-kontak button[type="submit"]:hover {
 pre#preview {
   background: var(--color-surface-alt);
   color: var(--color-text);
-  font-family: inherit; 
+  font-family: inherit;
   font-weight: bold;
-  white-space: pre-wrap; 
+  white-space: pre-wrap;
 }
-
 
 fieldset input[type="radio"] {
   width: auto;
   margin-right: 4px;
   cursor: pointer;
 }
-
 
 :where(h1, h2, h3, h4) {
   line-height: 1.2;
@@ -602,7 +595,6 @@ fieldset input[type="checkbox"] {
     animation-duration: 0.01ms !important;
   }
 }
-
 
 .layout-toolbar {
   display: flex;
@@ -770,7 +762,6 @@ code {
   color: #991b1b;
 }
 
-
 :root {
   --space-page: clamp(1rem, 0.65rem + 1.8vw, 2.5rem);
   --space-section: clamp(1rem, 0.7rem + 1.5vw, 1.875rem);
@@ -932,7 +923,6 @@ pre#preview {
   }
 }
 
-
 @media (min-width: 56rem) {
   .hero {
     grid-template-columns: minmax(0, 1.1fr) minmax(18rem, 0.9fr);
@@ -947,7 +937,6 @@ pre#preview {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
-
 
 @media (max-width: 30rem) {
   .brand {
@@ -1050,7 +1039,6 @@ pre#preview {
   }
 }
 
-
 /* P12 - validasi form dan preferensi lokal */
 .error-message {
   display: block;
@@ -1090,4 +1078,36 @@ pre#preview {
 .preference-actions p {
   color: var(--color-primary);
   font-weight: 700;
+}
+
+#catalog-status {
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  border: 1px solid #cbd5e1;
+  background-color: #f8fafc;
+  font-weight: 600;
+}
+
+#catalog-status[data-state="loading"] {
+  background-color: #fef9c3;
+  border-color: #facc15;
+  color: #854d0e;
+}
+
+#catalog-status[data-state="success"] {
+  background-color: #dcfce7;
+  border-color: #4ade80;
+  color: #166534;
+}
+
+#catalog-status[data-state="empty"] {
+  background-color: #f1f5f9;
+  border-color: #94a3b8;
+  color: #334155;
+}
+
+#catalog-status[data-state="error"] {
+  background-color: #fee2e2;
+  border-color: #f87171;
+  color: #991b1b;
 }

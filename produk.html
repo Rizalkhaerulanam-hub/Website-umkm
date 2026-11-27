@@ -74,13 +74,42 @@
             Flexbox
           </button>
         </div>
-        <p id="layoutStatus" class="layout-status" role="status" aria-live="polite">
+        <p
+          id="layoutStatus"
+          class="layout-status"
+          role="status"
+          aria-live="polite"
+        >
           Mode aktif: Grid dua dimensi
         </p>
         <div class="preference-actions">
-          <button type="button" id="hapusPreferensi">Hapus preferensi tersimpan</button>
+          <button type="button" id="hapusPreferensi">
+            Hapus preferensi tersimpan
+          </button>
           <p id="preferensiStatus" role="status" aria-live="polite"></p>
         </div>
+
+        <p
+          id="catalog-status"
+          class="layout-status"
+          role="status"
+          aria-live="polite"
+        >
+          Memuat data produk Saudi Coffee...
+        </p>
+
+        <p
+          id="produk-ringkasan"
+          class="layout-status"
+          role="status"
+          aria-live="polite"
+        >
+          Menunggu data produk.
+        </p>
+
+        <p id="produk-unggulan" class="layout-status">
+          Produk unggulan akan muncul setelah data dimuat.
+        </p>
 
         <div class="filter-toolbar" aria-label="Filter kategori produk">
           <button
@@ -132,20 +161,14 @@
             Perlengkapan
           </button>
         </div>
-        <p
-          id="produk-ringkasan"
-          class="layout-status"
-          role="status"
-          aria-live="polite"
-        >
-          Memuat daftar produk Saudi Coffee...
-        </p>
+
         <section
           id="produk-dinamis"
           class="catalog layout-grid js-product-grid"
           aria-label="Kartu produk Saudi Coffee"
           aria-live="polite"
         ></section>
+
         <div class="table-wrapper">
           <table>
             <caption>
@@ -220,6 +243,6 @@
     </footer>
     <script src="js/preferences.js" defer></script>
     <script src="js/layout.js" defer></script>
-    <script src="js/app.js" defer></script>
+    <script type="module" src="js/catalog-api.js"></script>
   </body>
 </html>

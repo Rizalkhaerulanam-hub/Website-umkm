@@ -1,0 +1,62 @@
+[
+  {
+    "id": "SC-01",
+    "name": "Arabika Gayo",
+    "category": "Kopi",
+    "price": 85000,
+    "stock": 2,
+    "featured": true,
+    "discountPercent": 10,
+    "description": "Biji kopi Arabika Gayo pilihan 250g dengan aroma rempah hangat."
+  },
+  {
+    "id": "SC-02",
+    "name": "Robusta Temanggung",
+    "category": "Kopi",
+    "price": 65000,
+    "stock": 4,
+    "featured": false,
+    "discountPercent": 0,
+    "description": "Kopi Robusta Temanggung sangrai medium 250g dengan bodi tebal."
+  },
+  {
+    "id": "SC-03",
+    "name": "Paket Seduh",
+    "category": "Bundling",
+    "price": 125000,
+    "stock": 0,
+    "featured": false,
+    "discountPercent": 0,
+    "description": "Paket lengkap seduh kopi Arab dan dripper untuk di rumah."
+  },
+  {
+    "id": "SC-04",
+    "name": "Kopi Susu Saudi",
+    "category": "Minuman",
+    "price": 28000,
+    "stock": 18,
+    "featured": true,
+    "discountPercent": 0,
+    "description": "Perpaduan espresso kopi Arab dengan susu segar dan rempah kapulaga."
+  },
+  {
+    "id": "SC-05",
+    "name": "Kurma Premium",
+    "category": "Camilan",
+    "price": 42000,
+    "stock": 9,
+    "featured": false,
+    "discountPercent": 0,
+    "description": "Kurma pilihan manis alami sebagai pendamping minum Qahwa."
+  },
+  {
+    "id": "SC-06",
+    "name": "Paket Keluarga",
+    "category": "Bundling",
+    "price": 210000,
+    "stock": 3,
+    "featured": true,
+    "discountPercent": 15,
+    "description": "Paket hemat kopi bubuk, kopi susu botol, dan kurma untuk keluarga."
+  }
+]
